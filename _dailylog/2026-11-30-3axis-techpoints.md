@@ -12,7 +12,7 @@ date: 2026-11-30 23:30:00 +0800
 
 ## wb-intl（WB 国际版）
 
-> 数据源：D:\workspace\workbuddyai\2026-11-29-20-16-02\.workbuddy-ai\memory\2026-11-30.md
+> 数据源：D:\workspace\workbuddyai\2026-11-29-20-16-02\.workbuddy-ai\memory\2026-11-30.md, D:\workspace\workbuddyai\2026-11-30-16-21-42\.workbuddy-ai\memory\2026-11-30.md
 
 ## 01:15 FlyTV 切换到精简版订阅（6个直链可播站点）
 - 用户确认把当前102站点配置换成 D://HDDownload//flytv_playable_sites.json（6个直链站点）。
