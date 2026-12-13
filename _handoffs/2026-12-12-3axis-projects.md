@@ -6,7 +6,7 @@ date: 2026-12-12 23:30:00 +0800
 
 ## wb-cn（WB 国内版）
 
-> 数据源：无
+> 数据源：D:\AI work\workbuddy\2026-12-12-23-42-52\.workbuddy\memory\2026-12-12.md
 
 （该 Agent 当天日志中未检出此类段落）
 
