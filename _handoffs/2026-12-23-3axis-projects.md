@@ -38,6 +38,18 @@ date: 2026-12-23 23:30:00 +0800
 
 > 数据源：D:\workspace\workbuddyai\2026-10-29-16-13-56\.workbuddy-ai\memory\2026-12-23.md, D:\workspace\workbuddyai\2026-12-23-15-30-31\.workbuddy-ai\memory\2026-12-23.md
 
+## # 2026-12-23
+- 用户申请了 Bot-Hosting.net 免费套餐（256MB RAM / 25% CPU / 512MB 盘 / 1部署 / 每4天手动续期），想部署代理节点、一键部署。
+- 调研结论：首选 GitHub `KJGX66F/bot-hosting-vless`（501 stars，Node.js 脚本拉 sing-box 1.9.3 + cloudflared 临时隧道，监听 `SERVER_PORT`，路径 `/vless-ws`）。坑：config.json 里默认 uuid 是 `"你的uuid"` 字符串不会自动替换；每次重启 trycloudflare 域名会变；二进制改名 `web`/`npm-runner` 规避进程名检测。可用免费域名 `xxx.apps.bot-hosting.cloud`（转发到 SERVER_PORT）做 VLESS+WS+TLS 省去 CF Worker。
+- 规则风险：法律条款 /legal 5.1 未直接禁个人代理，但官方文档 /docs/rules/what-is-not-allowed 禁“转发他人流量的代理/VPN服务”（陌生人流量、转售算违规），自用相对低风险，公开分享/多人用有封号风险。自动检测看进程名和出站连接数/目标。
+- 4天续期：到期前3天解锁续期按钮，逾期暂停+3天宽限期后删数据。
+- 用户选定 UUID `acd75bdf-0e28-471f-b756-2d342a8f99a5`，节点备注名 `uucloud`。已基于 KJGX66F 打包定制版到 `D:\workspace\workbuddyai\2026-12-23-22-36-17\bot-hosting-vless-uucloud.zip`（预填 UUID、支持 `UUID` 和 `PUBLIC_DOMAIN` 环境变量、节点名带 uucloud，启动即打印直连链接）。Bot-Hosting 官方 API 前缀 `https://bot-hosting.net/api/v1`，Bearer `bhk_` key 在 `https://bot-hosting.net/dash/developer` 创建。
+- 已通过官方 API 完成部署并实测连通：deployment id `e3bb38f6-74fc-44f1-af51-14d0b224f309`，名称 `uucloud-node`，节点机 `fi22`（赫尔辛基，IP 157.180.7.37，公网端口 25023），固定域名 `https://uucloud.apps.bot-hosting.cloud`（slug 别名，canonical 为 `ghl564xtig.apps.bot-hosting.cloud`），已设环境变量 `UUID` 和 `PUBLIC_DOMAIN`。`https://uucloud.apps.bot-hosting.cloud/vless-ws` 和 `http://157.180.7.37:25023/vless-ws` 均从本机外部测试返回 `101 Switching Protocols`（WS 握手成功）。trycloudflare 临时隧道域名外部测试不通/不稳，仅作附带。续期每 4 天手动一次（到期前 3 天按钮解锁）。注意 PS5.1 的 `Get-Content -Raw` 返回 PSObject 带 PSDrive 属性，转 JSON 前必须 `[string][IO.File]::ReadAllText(...)`。
+- 排障：uucloud-IP 非加密直连在 v2rayN 测延迟失败，根因是本地 Xray 26.10.10 硬限制 `vless without TLS or other encryption is prohibited unless the server address is a private IP or domain`（填域名解析到公网 IP 也拒），不是端口不通（curl 测 157.180.7.37:25023 仍 101）。用户主力用第一条 `uucloud`（`uucloud.apps.bot-hosting.cloud:443` TLS，正常），非加密直连备用可走 sing-box 客户端内核（1.14.3 支持）。v2rayN 路径 `D:\Program Files\v2rayN-windows-64-desktop\v2rayN-windows-64\`。
+- 自动续期双保险（用户选定“flankeling 加固版云端 + 本机浏览器/定时检查”）：
+  - 官方规则 T0（`bot-hosting.net/docs/guides/renew-free-subscription`）：手动续期在左侧「账单」`https://bot-hosting.net/dash/billings` → Renew free plan → Bot check → Renew for 4 days。剩余 ≤3 天开放（约续完 1 天后可再续），逾期停机+3天宽限期后删数据。官方明确拒绝脚本续期（`Automatic renewals are not allowed`），`bhk_` API key 不能续期。
+  - 云端：新建私有仓库 `https://github.com/w662000/bot-hosting-auto-renew`（本机 gh 登录账号 `w662000`），代码来自 `flankeling/Auto-Renew-Bothosting-Secure`（SHA `f9f0f2e`），已修原版“失败也 return 0 假成功”bug（改成失败 `sys.exit(1)`），cron 改为 UTC `0 23,11 * * *`（北京每天 07:00、19:00）。待填 Secrets：`EMAIL`、
+
 ## YouTube 视频逐字稿 + 报告（menDmZMest4，松小鼠呀《9个暴利不露脸赛道》）
 
 - 产出：

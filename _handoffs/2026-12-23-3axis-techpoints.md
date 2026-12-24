@@ -112,11 +112,7 @@ date: 2026-12-23 23:30:00 +0800
 补充：应用户要求，已把英文自动翻译轨逐字稿回译成中文，存 `reports/赴日打工的年轻人_端传媒_中文逐字稿.txt`（带时间戳，非原声原句，人名音译）。中文/繁体字幕轨 `zh-Hans`/`zh-Hant` 仍 429。
 
 
-# 2026-12-23
-- 用户申请了 Bot-Hosting.net 免费套餐（256MB RAM / 25% CPU / 512MB 盘 / 1部署 / 每4天手动续期），想部署代理节点、一键部署。
-- 调研结论：首选 GitHub `KJGX66F/bot-hosting-vless`（501 stars，Node.js 脚本拉 sing-box 1.9.3 + cloudflared 临时隧道，监听 `SERVER_PORT`，路径 `/vless-ws`）。坑：config.json 里默认 uuid 是 `"你的uuid"` 字符串不会自动替换；每次重启 trycloudflare 域名会变；二进制改名 `web`/`npm-runner` 规避进程名检测。可用免费域名 `xxx.apps.bot-hosting.cloud`（转发到 SERVER_PORT）做 VLESS+WS+TLS 省去 CF Worker。
-- 规则风险：法律条款 /legal 5.1 未直接禁个人代理，但官方文档 /docs/rules/what-is-not-allowed 禁“转发他人流量的代理/VPN服务”（陌生人流量、转售算违规），自用相对低风险，公开分享/多人用有封号风险。自动检测看进程名和出站连接数/目标。
--
+# 2026-12-23 工作日志
 
 ## 免费节点查询（clash-node-check skill）
 - 产物目录：`D:\workspace\workbuddyai\2026-12-23-19-58-20\clash_check_20261223\`
