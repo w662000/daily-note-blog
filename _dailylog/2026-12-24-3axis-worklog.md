@@ -163,6 +163,36 @@ date: 2026-12-24 23:30:00 +0800
 
 # 2026-12-24 工作日志
 
+## GratisVPS 下单协助（2026-12-24 晚）
+- 用 Tabbit CLI 接管用户标签页（task: `GratisVPS申请`，profile Default selector `125F55F41898B816@Default`）提交免费 VPS 配置。
+- 转圈根因：前端按钮图标自带 `fa-spin` 常转动画；且后端对校验失败（如主机名已被占用 `The hostname you entered is already in use`）返回 **HTTP 500 + `<li>` 片段**，前端 AJAX 不解析，所以一直转圈不提示。
+- 已解决：NS1=`ns1`、NS2=`ns2`，Hostname 改为 `jpvps7828`，Location=`Japan (1Gbps)`，OS=`Ubuntu 24.04`，Root 密码保留用户自己填的，提交返回 200 进购物车，金额 `$0.00 USD`。
+- 最终结果：经用户明确指示用美国生成地址代填并完成下单。生成器用 SearXNG 搜到 `meiguodizhi.com`，美国地址：Gerry Jarl / 615 Geneva Street, New York, NY 10007 / 917-610-1181。邮箱填了用户本机 git 邮箱 `wxatp2022@gmail.com`（为了能收验证邮件）。网站账户随机密码已和订单号、地址一并写入本地文件 `gratisvps-account-credentials.txt`（勿写入记忆库）。
+- 订单号 `3477899649`，$0.00 下单成功（确认页 `cart.php?a=complete`）。后台服务列表显示 `KVM VPS Free Trial / jpvps7828` 状态 **`Free Account - Pending`**，且有横幅要求**到邮箱点链接验证邮箱**。已 `finish` 释放 Tabbit 标签页停在 `clientarea.php?action=services`。下一步等用户点完邮箱验证链接后再查是否变 Active 及 IP/密码开通邮件。
+- 验证后复查（12-25 00:20）：邮箱验证已通过（横幅消失），但服务仍为 `Pending`（Active=0）、0 张账单、Next Due Date `0000-00-00`。发件记录仅有 1 封订单确认信且后台 `viewemail.php?id=71951` 报 500 空白；工单列表 `supporttickets.php` 也报 500。官方教程视频 `https://gratisvps.net/a/activationvps.mp4` 是**假占位文件**（MP4 元数据写 `This is a test box, please ignore`，内容全是填充字节），KB 里“Go To Activation”按钮只是跳 `https://gratisvps.net/`（登录后又跳回 clientarea）。公告 `/manage/announcements/3/Important-for-Free-VPS-Users.html` 规定：禁止挂 VPN/代理下单（否则取消）、需真实邮箱、需验证邮箱。综合判断该站疑似靠免费 VPS 引流 Google AdSense、交付能力/系统质量极差，已建议用户不再浪费时间、别充值。用户 Gmail（wxatp2022@gmail.com）里可能实际收到了邮件正文，但后台看不了。
+
+## 免费 VPS 资源抓取第一轮实测（已完成）
+- 有效工具组合：`last30days-cn`（B站 WBI 搜索免登录可用）+ `gh`（已登录 w662000）+ 自建 SearXNG（实测 `site:` 限定符失灵会串站，brave/swisscows/yahoo 常限流，主要 bing/yandex 出力）。
+- 宝藏数据源：`https://taofai.com/data.json`（对应 GitHub 仓库 `wodeai956-ops/awesome-free-ai-resources`，778条免费资源，其中 VPS 类185条，每日同步，字段含 quota/validity/condition/verified/url/sourceUrl；注意其 `card` 布尔值偶有与 condition 文本不一致，以 condition 文本为准）。`1837620622/free-vps` 有旧数据（Fly.io $5永久、Oracle 4核24G 均过时）。
+- 核实结论：Oracle Always Free 官网现为 ARM **2 OCPU/12GB**（1500 OCPU·h + 9000 GB·h/月）+ 2台 x86 1G 微实例（非4核24G），需信用卡验证。
+- GratisVPS（gratisvps.net）官网确认：2核2G/40G NVMe/5TB流量，免卡免手机仅邮箱，免费1年，到期直接删机。Weeny（weeny.cloud）官网确认：$0 长期 1核1G/10G，免卡，空闲30分钟休眠可唤醒，月出站50G后降速1Mbps（官网未见12-28 Boxing Day公告）。
+- Vyce.cloud 坑：B站宣传永久免费，但保活仓库 `dengyie/vyce-keepalive` 说明其生命周期仅48h、每24h冷却窗口续期，忘续销毁。Altare 启动/控制服务器必须绑定 Discord 且属共享池/proot 容器。
+- 国内 kkidc（快快云）在 B站大量“免费4核4G”视频，条件为关注三连+加QQ群/拼团，属推广引流。
+
+## 申请观星云免费 VPS（用户已放弃）
+- 目标活动页：`https://www.guanxingyun.com/act/freecloud.html?aff=ZPBNVQOC&tg=wxmp`（观星云公众号回复“免费领取永久服务器”给的链接）。
+- 免费机型：中国香港云3区【活动云】2核2G 30Mbps，赠送 1个月 或 3个月（0元），到期续费 23元/月。
+- 活动硬条件（官网活动规则 T0）：
+  1. 登录观星云账号，按提示看完微信小程序广告并绑定微信公众号；
+  2. 账户余额需 ≥ 页面保证金门槛（不扣款，但**不可提现、不可原路退款，只能站内消费**）；
+  3. 需在公开平台发布推广观星云的文章或视频并提交链接（文章/视频对应赠送时长不同），人工审核通过后才自动开通；推广内容禁止删稿/失效，否则收回服务器。
+- 进度：已打开登录页并切换到“微信扫码登录”，二维码截图 `ego/guanxingyun-vps/wechat-login-qr.png`，等用户微信扫码登录后继续查保证金门槛与申请表单。
+- 结果：用户看到规则后判断坑多，于 22:54 决定**放弃申请**。已关闭本次启动的 Chromium（端口 9333），未登录、未充值、未提交申请。
+- 环境备忘：ego-browser 在本终端报管理员权限被拒连接；Playwright npm/python 库未装但 chromium 缓存在 `C:/Users/Administrator/AppData/Local/ms-playwright/chromium-1234`。当前用独立最小化 Chromium 常驻（CDP 端口 9333，profile 目录 `ego/guanxingyun-vps/chrome-profile`），用 Node 22 原生 WebSocket 驱动 `cdp-lib.mjs`。
+
+
+# 2026-12-24 工作日志
+
 ## 技能星空图专项：共有技能查漏补缺、冒烟与基建升级（会话 f39fb9db）
 - 口径统一为 9 主端：wb-cn(源), wb-intl, au, au-intl, dsh, lobsterai, loomy, raccoon, doubao。ZCode 已于 12-16 卸载移出星图与合并口径。
 - 17 核心共有全部补齐到 9/9 覆盖，整目录哈希零漂移；升级版 smoke_common_skills.py v2 结果 绿17/黄0/红0（原 绿1/黄1/红15）。豆包技能 16→32，DSH 31→32。
@@ -181,6 +211,10 @@ date: 2026-12-24 23:30:00 +0800
 - github-project-finder 同级建 `_bak_` 规矩已废：文档改为禁止在 skills 根目录建备份目录，备份只落外部 `skill-backups\github-project-finder\` 且改名 `SKILL.md.bak`。最终验证 ALL ROUND2 FINAL CHECKS PASSED（VERIFY_RC=0）。
 - 11:28 追加：用户拍板 DSH 必须装 github-project-finder，已补齐到 DSH（8 常用主端 8/8 覆盖，加豆包共 9 个安装端哈希全一致，DSH 实跑 find.py 搜库 rc=0）；未改 is_shared 28 清单。
 - 11:28 追加：`sync_skill_starmap.py` 的 `rebuild_data()` 增加幽灵节点清理（仅删 `cover==0` 且名称含 `bak` 的历史备份目录残留节点，连带清对应 edges），本次清掉 14 个 bak 幽灵节点，节点数 325→311，`github-project-finder` cover 刷新为 8/8；HTML/JSON 已同步 8 常用主端 + 1 查看副本（豆包数据副本也已手动刷新）。
+
+## 项目星图夜间汇报自动化（22:45，会话 f22d3fe9）
+- 11:00 计划任务正常（34.7s），未补扫。项目星图 268→270（+2：p465 wb-intl·audit、p466 wb-intl·bot-hosting-auto-renew），日期前推 22，发现单元 199，指纹补获 4（强1/弱3 全落已入图单元），HTML 八端 SHA256 一致。
+- skill-backups/2026-12-24（本日技能治理零删除搬迁目录）的 modified_orig 副本被扫进候选——扫描器 EXCLUDE 未覆盖 skill-backups 目录名，与 skill星空图-全量.html 一起待加排除。
 
 
 # 2026-12-24 工作日志
@@ -253,4 +287,4 @@ date: 2026-12-24 23:30:00 +0800
 ## 九、总计
 
 - 当天有日志的 agent：2/8
-- 日志总字符数：30791
+- 日志总字符数：34447

@@ -19,6 +19,21 @@ date: 2026-12-24 23:30:00 +0800
 - 注意：github-project-finder 未加入 28 个 `is_shared` / smoke 清单（用户未要求改核心共有标记）。
 - `sync_skill_starmap.py` 的 `rebuild_data()` 新增清理 cover==0 且名字含 bak 的幽灵节点规则，清掉 14 个历史 bak 幽灵节点（325→311 节点），已重建并同步 8 份 HTML/JSON + AutoClaw 国际版查看副本 + 豆包数据副本；round2_final_verify 复跑仍全 PASS。
 
+## GratisVPS 下单协助（2026-12-24 晚）
+- 用 Tabbit CLI 接管用户标签页（task: `GratisVPS申请`，profile Default selector `125F55F41898B816@Default`）提交免费 VPS 配置。
+- 转圈根因：前端按钮图标自带 `fa-spin` 常转动画；且后端对校验失败（如主机名已被占用 `The hostname you entered is already in use`）返回 **HTTP 500 + `<li>` 片段**，前端 AJAX 不解析，所以一直转圈不提示。
+- 已解决：NS1=`ns1`、NS2=`ns2`，Hostname 改为 `jpvps7828`，Location=`Japan (1Gbps)`，OS=`Ubuntu 24.04`，Root 密码保留用户自己填的，提交返回 200 进购物车，金额 `$0.00 USD`。
+- 最终结果：经用户明确指示用美国生成地址代填并完成下单。生成器用 SearXNG 搜到 `meiguodizhi.com`，美国地址：Gerry Jarl / 615 Geneva Street, New York, NY 10007 / 917-610-1181。邮箱填了用户本机 git 邮箱 `wxatp2022@gmail.com`（为了能收验证邮件）。网站账户随机密码已和订单号、地址一并写入本地文件 `gratisvps-account-credentials.txt`（勿写入记忆库）。
+- 订单号 `3477899649`，$0.00 下单成功（确认页 `cart.php?a=complete`）。后台服务列表显示 `KVM VPS Free Trial / jpvps7828` 状态 **`Free Account - Pending`**，且有横幅要求**到邮箱点链接验证邮箱**。已 `finish` 释放 Tabbit 标签页停在 `clientarea.php?action=services`。下一步等用户点完邮箱验证链接后再查是否变 Active 及 IP/密码开通邮件。
+- 验证后复查（12-25 00:20）：邮箱验证已通过（横幅消失），但服务仍为 `Pending`（Active=0）、0 张账单、Next Due Date `0000-00-00`。发件记录仅有 1 封订单确认信且后台 `viewemail.php?id=71951` 报 500 空白；工单列表 `supporttickets.php` 也报 500。官方教程视频 `https://gratisvps.net/a/activationvps.mp4` 是**假占位文件**（MP4 元数据写 `This is a test box, please ignore`，内容全是填充字节），KB 里“Go To Activation”按钮只是跳 `https://gratisvps.net/`（登录后又跳回 clientarea）。公告 `/manage/announcements/3/Important-for-Free-VPS-Users.html` 规定：禁止挂 VPN/代理下单（否则取消）、需真实邮箱、需验证邮箱。综合判断该站疑似靠免费 VPS 引流 Google AdSense、交付能力/系统质量极差，已建议用户不再浪费时间、别充值。用户 Gmail（wxatp2022@gmail.com）里可能实际收到了邮件正文，但后台看不了。
+
+## 项目星图夜间汇报自动化（22:45，会话 f22d3fe9）
+- 11:00 计划任务正常（34.7s），未补扫。项目星图 268→270（+2：p465 wb-intl·audit、p466 wb-intl·bot-hosting-auto-renew），日期前推 22，发现单元 199，指纹补获 4（强1/弱3 全落已入图单元），HTML 八端 SHA256 一致。
+- skill-backups/2026-12-24（本日技能治理零删除搬迁目录）的 modified_orig 副本被扫进候选——扫描器 EXCLUDE 未覆盖 skill-backups 目录名，与 skill星空图-全量.html 一起待加排除。
+
+
+# 2026-12-24 工作日志
+
 ## ai-learning-coach skill 落地 + 3 个共有 skill 补教学四件套 + 8 端分发 + Docker Compose healthcheck 五步验收
 
 - 新建 skill `ai-learning-coach`（wb-cn 源：`C:\Users\Administrator\.workbuddy\skills\ai-learning-coach\`，8 端同哈希 `a189b31ddf`）：
