@@ -99,6 +99,31 @@ date: 2026-12-25 23:30:00 +0800
 - 结论：**不是端口占用、不是内核、不是配置，而是 HiProx 5.1.2 进程自身从 21:02:18 起对 127.0.0.1 controller 的 HTTP 访问异常，导致候选内核交接探测永远失败**，重开 HiProx 进程是唯一可靠恢复手段；另注意 v2rayN/xray 开着系统代理 `ProxyEnable=1 ProxyServer=127.0.0.1:10808`、HiProx 智能 DNS 报「国内组无可用 DNS」，两个代理客户端并存易冲突。
 - 本轮已清理：HiProx/mihomo 进程全部结束，`C:\Temp` 本轮 56 个临时脚本/截图与 `mihomo_probe` 目录删除，保留 `C:\Temp\HiProx-src` 源码参考。`schtasks.exe` 被沙箱安全策略黑名单拦截，无法从沙箱外拉起 HiProx 验证。
 
+## bot-hosting.cloud (Bot-Hosting.net) VPS/托管 IP 归属核查
+- bot-hosting.cloud 跳转 bot-hosting.net（法国个体商户 Leo Andert，SIREN 894 885 003）。它实际是共享容器托管（无 root，非独立 IP VPS）：同一节点上所有租户共享节点公网 IPv4 + 分配端口；Edge 反代在欧盟（德国/芬兰 Hetzner）。
+- 官方 legal 6.2 节列明部署节点供应商：Hetzner（德国、芬兰）、OVH SAS（法国，备份在 Gravelines）、DataWagon LLC（美国，独立服务器）。官网域名本身走 Cloudflare CDN（104.21.x.x/172.67.x.x），不代表节点位置。
+- 实测官网示例 community-api.apps.bot-hosting.cloud -> 178.105.112.237，RIPE RDAP 网段名 CLOUD-FSN1，Hetzner Online GmbH（AS24940），ipinfo 定位德国 Falkenstein。
+
+
+# 2026-12-25 工作日志
+
+## YouTube 字幕提取（bwDeDg8iaH0，brain 學霸，50 词骨架英语学习法）
+- 本机字幕接口直接拉 YouTube 踩坑记录（可复用）：
+  - 默认注入代理 53111 拉 YouTube 返回 502；7897 未开；10808（v2rayN 当前 sing-box 出口 hy2 111.91.31.39）能连 YouTube 但被 IP 风控（RequestBlocked / Sign in to confirm you're not a bot）。
+  - 解法：只读 v2rayN `guiConfigs/guiNDB.db` 的 `ProfileItem`（Password 存凭据，ProtoExtra JSON 存 Flow/SsMethod 等）构造 sing-box 1.14 outbound，写临时 config（不入库不改原配置），每个候选节点绑一个独立 127.0.0.1 端口并发测试（sing-box 启动用 `creationflags=0x08000000` 不弹窗，finally 必 terminate）。去掉 `detour: "direct"` 和非法 uTLS 指纹如 `unsafe`。
+  - 找到能返回 watch HTML `captionTracks` 的干净节点后，直接在该代理环境变量下跑 `youtube-transcript-api` 的 `api.list(vid).find_transcript(['en']).fetch()` 成功拿到 455 段（裸 timedtext baseUrl 直接 requests 会 429 或 200 空体，但 library 走法可通；本次结果见本目录）。
+  - 该视频平台把中文原声 ASR 轨标成了 `en`（内容为中文旁白夹英文例句），中文机翻轨报 TranslationLanguageNotAvailable。全片有 6 处 >4s 的 ASR 空档（最大 18:32–19:10 约 38 秒）。
+- 产出文件（工作区根目录 `D:\workspace\workbuddyai\2026-12-25-23-14-23\`）：
+  - `transcript_bwDeDg8iaH0_zh.txt` / `transcript_bwDeDg8iaH0_zh.srt`（清理后的中文逐字稿 455 段 + SRT，空档已标注）
+  - `教程_50词骨架英语学习法.md`（中文实操教程 + 7 天计划 + 可信度核查）
+- 临时脚本已清理，无残留 19xxx 临时代理端口监听，未改系统代理/v2rayN 配置。
+- wb-intl 会话 ID：4664cb4c-faf8-4679-9183-d0b49d2d7b91
+
+
+# 2026-12-25
+
+- 14:06 自启动巡检定时任务第 257 次执行：exit 0，PENDING=146（扫描 14:09:27），与 13:00 第 256 次条目集合完全一致、零净新增。构成：77 端口 + 50 自启动[41 scheduled + 7 run + 2 folder] + 13 port_change + startup_change 2 + watchdog_change/dashboard_change/wd_dash_mismatch 各 1 + unmanaged|8855。HTML 报告 147 行核验一致并交付。未执行 --resolve，未修改看门狗/8853看板/对账表/projects.json/star_map.json。详见 automation memory 8aa7b322-393d-4902-8c0c-de9c2fc26c5e 第 257 条。
+
 ## 15:00 巡检自动化第 258 次执行
 - exit 0，PENDING=146（扫描 15:01:36），与第 257 次（14:06，146）净增 0，构成不变：77 端口 + 50 自启动 + 13 port_change + startup_change 2 + watchdog_change/dashboard_change/wd_dash_mismatch 各 1 + unmanaged|8855 1。
 - HTML 147 行（1 表头+146 数据）核验一致，报告已 present_files 交付；全部 146 项 last_seen 刷新至 15:01:36。

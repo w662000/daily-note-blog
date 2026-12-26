@@ -32,16 +32,6 @@ date: 2026-12-25 23:30:00 +0800
   5. mihomo TUN 官方文档当前默认 stack 为自研 `mips`（拥塞控制默认 cubic，可选 cubic/reno/bbr/bbr3）；sing-box 1.15 起 TUN `stack` 字段已标记弃用（计划 1.17 移除，改用 sing-tun 自带栈）。
 - 会话 ID 获取方式已跑通：`agent-session-id/scripts/get_session_id.py --agent wb-intl`（uv 独立 Python）。
 
-## bot-hosting.cloud (Bot-Hosting.net) VPS/托管 IP 归属核查
-- bot-hosting.cloud 跳转 bot-hosting.net（法国个体商户 Leo Andert，SIREN 894 885 003）。它实际是共享容器托管（无 root，非独立 IP VPS）：同一节点上所有租户共享节点公网 IPv4 + 分配端口；Edge 反代在欧盟（德国/芬兰 Hetzner）。
-- 官方 legal 6.2 节列明部署节点供应商：Hetzner（德国、芬兰）、OVH SAS（法国，备份在 Gravelines）、DataWagon LLC（美国，独立服务器）。官网域名本身走 Cloudflare CDN（104.21.x.x/172.67.x.x），不代表节点位置。
-- 实测官网示例 community-api.apps.bot-hosting.cloud -> 178.105.112.237，RIPE RDAP 网段名 CLOUD-FSN1，Hetzner Online GmbH（AS24940），ipinfo 定位德国 Falkenstein。
-
-
-# 2026-12-25
-
-- 14:06 自启动巡检定时任务第 257 次执行：exit 0，PENDING=146（扫描 14:09:27），与 13:00 第 256 次条目集合完全一致、零净新增。构成：77 端口 + 50 自启动[41 scheduled + 7 run + 2 folder] + 13 port_change + startup_change 2 + watchdog_change/dashboard_change/wd_dash_mismatch 各 1 + unmanaged|8855。HTML 报告 147 行核验一致并交付。未执行 --resolve，未修改看门狗/8853看板/对账表/projects.json/star_map.json。详见 automation memory 8aa7b322-393d-4902-8c0c-de9c2fc26c5e 第 257 条。
-
 ## autoclaw-115（AutoClaw 1.15）
 
 > 数据源：无

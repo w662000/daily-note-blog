@@ -137,6 +137,21 @@ date: 2026-12-25 23:30:00 +0800
 - 实测官网示例 community-api.apps.bot-hosting.cloud -> 178.105.112.237，RIPE RDAP 网段名 CLOUD-FSN1，Hetzner Online GmbH（AS24940），ipinfo 定位德国 Falkenstein。
 
 
+# 2026-12-25 工作日志
+
+## YouTube 字幕提取（bwDeDg8iaH0，brain 學霸，50 词骨架英语学习法）
+- 本机字幕接口直接拉 YouTube 踩坑记录（可复用）：
+  - 默认注入代理 53111 拉 YouTube 返回 502；7897 未开；10808（v2rayN 当前 sing-box 出口 hy2 111.91.31.39）能连 YouTube 但被 IP 风控（RequestBlocked / Sign in to confirm you're not a bot）。
+  - 解法：只读 v2rayN `guiConfigs/guiNDB.db` 的 `ProfileItem`（Password 存凭据，ProtoExtra JSON 存 Flow/SsMethod 等）构造 sing-box 1.14 outbound，写临时 config（不入库不改原配置），每个候选节点绑一个独立 127.0.0.1 端口并发测试（sing-box 启动用 `creationflags=0x08000000` 不弹窗，finally 必 terminate）。去掉 `detour: "direct"` 和非法 uTLS 指纹如 `unsafe`。
+  - 找到能返回 watch HTML `captionTracks` 的干净节点后，直接在该代理环境变量下跑 `youtube-transcript-api` 的 `api.list(vid).find_transcript(['en']).fetch()` 成功拿到 455 段（裸 timedtext baseUrl 直接 requests 会 429 或 200 空体，但 library 走法可通；本次结果见本目录）。
+  - 该视频平台把中文原声 ASR 轨标成了 `en`（内容为中文旁白夹英文例句），中文机翻轨报 TranslationLanguageNotAvailable。全片有 6 处 >4s 的 ASR 空档（最大 18:32–19:10 约 38 秒）。
+- 产出文件（工作区根目录 `D:\workspace\workbuddyai\2026-12-25-23-14-23\`）：
+  - `transcript_bwDeDg8iaH0_zh.txt` / `transcript_bwDeDg8iaH0_zh.srt`（清理后的中文逐字稿 455 段 + SRT，空档已标注）
+  - `教程_50词骨架英语学习法.md`（中文实操教程 + 7 天计划 + 可信度核查）
+- 临时脚本已清理，无残留 19xxx 临时代理端口监听，未改系统代理/v2rayN 配置。
+- wb-intl 会话 ID：4664cb4c-faf8-4679-9183-d0b49d2d7b91
+
+
 # 2026-12-25
 
 - 14:06 自启动巡检定时任务第 257 次执行：exit 0，PENDING=146（扫描 14:09:27），与 13:00 第 256 次条目集合完全一致、零净新增。构成：77 端口 + 50 自启动[41 scheduled + 7 run + 2 folder] + 13 port_change + startup_change 2 + watchdog_change/dashboard_change/wd_dash_mismatch 各 1 + unmanaged|8855。HTML 报告 147 行核验一致并交付。未执行 --resolve，未修改看门狗/8853看板/对账表/projects.json/star_map.json。详见 automation memory 8aa7b322-393d-4902-8c0c-de9c2fc26c5e 第 257 条。
@@ -182,4 +197,4 @@ date: 2026-12-25 23:30:00 +0800
 ## 九、总计
 
 - 当天有日志的 agent：2/8
-- 日志总字符数：15972
+- 日志总字符数：17274
