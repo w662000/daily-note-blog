@@ -13,7 +13,7 @@ date: 2026-12-28 23:30:00 +0800
 今日无机器日志记录。
 
 ## 二、WB 国际版（wb-intl）
-> 数据源：D:\workspace\workbuddyai\2026-12-28-13-29-12\.workbuddy-ai\memory\2026-12-28.md, D:\workspace\workbuddyai\automation-2026-12-02-13-55-27\.workbuddy-ai\memory\2026-12-28.md
+> 数据源：D:\workspace\workbuddyai\2026-10-29-16-13-56\.workbuddy-ai\memory\2026-12-28.md, D:\workspace\workbuddyai\2026-12-28-13-29-12\.workbuddy-ai\memory\2026-12-28.md
 
 
 # 2026-12-28 工作日志
@@ -33,6 +33,18 @@ date: 2026-12-28 23:30:00 +0800
 - `/panel` 轻量任务面板已上线：`main.py`（18275 字节）改为单进程 asyncio TCP 分流器监听 `0.0.0.0:$SERVER_PORT`，`/panel*` 走内置面板，其余原样透明转发给 `127.0.0.1:3923` 的 copyparty；`requirements.txt` = `APScheduler>=3.10.4,<4` + `tzdata`（launch.sh 会自动 pip install --user）。面板功能：Basic Auth（admin / 同 admin-pass.txt）、cron(JSON 5 段, Asia/Shanghai) 增删启停、立即执行 Python 代码（60s 超时）、JSONL 日志（最近 80 条、北京时间）、APScheduler 失败时降级仍可手动执行。实测：401/200、任务增删启停/立即执行/日志、浏览器 UI 零报错、copyparty admin 登录、视频分享链接 Range 206 + readyState=4 播放全部通过。
 - 关键踩坑：Botkeep SFTP 根目录已是 `/home/container`，`sftp.put(local, "/home/container/main.py")` 会写到嵌套 `home/container/`，必须用相对路径 `main.py`；Restart 会使旧 SFTP 临时凭据失效，需重新生成并等 Access active。另 Python 非 raw 三引号 HTML 中 `onclick="act(\'...\')"` 的 `\'` 被 Python 吃掉导致 JS 语法错误，改用 `data-act`/`data-id` + 事件委托。浏览器用 `https://user:pass@host` 方式访问会让 fetch 报 "URL includes credentials" TypeError，正常弹窗输入 Basic Auth 无此问题。本地备份 `main.py.bak`、`main.py.real.bak`。
 - 已创建并收编共享技能 `uucloud-botkeep`（真身 `D:\agents-shared\skills\uucloud-botkeep`，Git 快照 `5a8a661`）：含 `SKILL.md`、`scripts/uucloud.py`（面板 tasks/add/run/toggle/delete/logs + SFTP creds/upload/download/ls/cat/rm，Tabbit 现场生成凭据、缓存 50 分钟、认证失败自动重试）、`scripts/uucloud_config.json`（面板密码）、`references/details.md`（Tabbit JS 片段与排错）。`agents-sync.py --import uucloud-botkeep --source ... --to primary` 已铺到 8 常用主端（含 DSH），`--check issues=0`。端到端实测：面板 CRUD、自动取凭据、上传/读/删闭环、分享链接回归全部通过。踩坑：SFTP 页面说明文字本身含「Access active」，判定激活必须只取「Connection status」下的第一行状态且排除 Sending…/Activating/Checking。
+
+
+# 2026-12-28 工作日志
+
+## 22:45 星图每日扫描汇报自动化（未补扫）
+
+- 计划任务 11:00 轮正常（65.5s，96767 文件），23:00 未到；按预案未重复扫盘。
+- 节点 275 / 边 291 / 星座 9；新增 0；日期前推 2（p43 zt-site 12-25→12-28、p122 youdao-brief 12-27→12-28）；发现单元 204；指纹补获 3（强 0 / 弱 3）。
+- 弱信号 3 单元全落已入图单元日报：wb-intl 12-01 自启动待确认 66KB（p400）、wb-cn 12-05 定时任务总览 38KB（p424）、lobsterai 选股（涨停回调 htm 64KB + 261225 快照）。
+- 新文件 33≥30 + 连续 3 天（12-26/27/28）0 新增 → 双门槛触发；核查候选新单元 0、强信号 0，无实际漏收，属无新项目开工的正常静默。
+- state.json schema=discovery-v2-20261115 ✅，unit_signals 204 全 {strong,weak} ✅；DISCOVERY 7 工作区全覆盖；排除名单产物未出现。
+- HTML 八端：工作区与 project-star-map/data SHA256 一致（5a153b86…d795，123,450 B），无需补同步。冒烟 28×8 全绿。
 
 
 - 10:00 autostatch 小时巡检第297次：PENDING=146 无新增（较09:43集合一致），未动看门狗/看板/对账表/星图，报告已交付。
@@ -68,4 +80,4 @@ date: 2026-12-28 23:30:00 +0800
 ## 九、总计
 
 - 当天有日志的 agent：1/8
-- 日志总字符数：5242
+- 日志总字符数：5961

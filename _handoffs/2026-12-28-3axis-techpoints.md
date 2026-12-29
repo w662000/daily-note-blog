@@ -12,7 +12,7 @@ date: 2026-12-28 23:30:00 +0800
 
 ## wb-intl（WB 国际版）
 
-> 数据源：D:\workspace\workbuddyai\2026-12-28-13-29-12\.workbuddy-ai\memory\2026-12-28.md, D:\workspace\workbuddyai\automation-2026-12-02-13-55-27\.workbuddy-ai\memory\2026-12-28.md
+> 数据源：D:\workspace\workbuddyai\2026-10-29-16-13-56\.workbuddy-ai\memory\2026-12-28.md, D:\workspace\workbuddyai\2026-12-28-13-29-12\.workbuddy-ai\memory\2026-12-28.md
 
 ## # 2026-12-28 工作日志
 
